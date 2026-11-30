@@ -1,4 +1,7 @@
 title: fff-covers
+author: wordsandpics
+author_url: "https://github.com/wordsandpics/"
+repo_url: "https://github.com/wordsandpics/fff-covers"
 description: Automatic cover generation for fanfiction — a guide for FanFicFare + Calibre users
 baseurl: "/fff-covers"
 url: "https://wordsandpics.github.io"

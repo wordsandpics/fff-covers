@@ -7,6 +7,11 @@ previous: {label: "Downloads", url: "/reference/downloads/", section: "Reference
 next: {label: "Contact", url: "/contact/", section: "Reference"}
 ---
 
+## 30 November 2026
+
+- Fixed the Genre code generator (v1.1) so Calibre runs the pasted template instead of displaying its code.
+- Added an author credit and GitHub link to the sidebar.
+
 ## 12 November 2026
 
 - Updated the starter preset, walkthrough, and screenshots for the latest official Generate Cover settings, including three independently styled custom text fields.

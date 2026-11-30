@@ -134,6 +134,33 @@ body {
   margin-top: 0;
 }
 
+.sidebar-credit {
+  margin: 28px 20px 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  line-height: 1.5;
+  color: #8b93b0;
+}
+
+.sidebar-credit p {
+  margin: 0;
+}
+
+.sidebar-credit p + p {
+  margin-top: 4px;
+}
+
+.sidebar-credit a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+.sidebar-credit a:hover,
+.sidebar-credit a:focus-visible {
+  color: #dde2f0;
+}
+
 .nav-section.active {
   color: #7EC6F6;
 }
