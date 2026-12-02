@@ -55,7 +55,7 @@ This often happens with a book imported into Calibre from an EPUB downloaded els
 
 - **The story page still exists:** Copy its address and add it to the book's **Ids** as a `url:` identifier. Save, then retry **Update Calibre Metadata from Website** on that book. Use the individual story URL, not an AO3 fandom, search, or series page.
 - **The EPUB might contain the URL, but you do not know it:** Try **FanFicFare → Get Story URLs from Selected Books** to see whether FanFicFare recognizes one. If it finds a URL, you can add it to **Ids** and retry. If it finds none, you will need to locate the story URL yourself or use the EPUB recovery route below.
-- **The story page is gone or cannot be reached:** Adding its URL will not make a website update work. If you still have an EPUB, [Extract EPUB Metadata]({{ '/advanced/existing-epubs/' | relative_url }}) may recover metadata into Calibre columns or a Saved metadata snapshot without visiting the site. Check its preview to see what it actually found.
+- **The story page is gone or cannot be reached:** Adding its URL will not make a website update work. If you still have an EPUB, [Extract Fanfic Metadata]({{ '/advanced/existing-epubs/' | relative_url }}) may recover metadata into Calibre columns or a Saved metadata snapshot without visiting the site. Check its preview to see what it actually found.
 
 FanFicFare's [FAQ on adding a URL to an existing book](https://github.com/JimmXinu/FanFicFare/wiki/FAQs#how-do-i-add-a-url-to-an-calibre-existing-book) has more background on where it looks for story URLs.
 
