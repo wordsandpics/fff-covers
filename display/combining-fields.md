@@ -26,12 +26,14 @@ The conditional separators keep the line tidy when Status or Genre is empty. The
 
 ## Hide labels and separators when a value is empty
 
-An empty field can leave an unwanted separator behind. `{#genre:| · |}` adds <code> · </code> before Genre only when Genre contains something. `{#short_words:|| words|}` adds <code> words</code> after the short word count only when that value exists.
+An empty field can leave an unwanted separator behind. `{#genre:| · |}` adds <code> · </code> before Genre only when Genre contains something. `{#short_words:|| words}` adds <code> words</code> after the short word count only when that value exists.
+
+The pattern is `{#column:|before|after}`. The first `|` starts the text added before the value, and the second `|` starts the text added after it. Leave a side empty if you do not need it, but keep both pipes and do not add a third one after the last piece of text.
 
 You can add both a label before a value and text after it:
 
 ```
-{#short_words:|Length: | words|}
+{#short_words:|Length: | words}
 ```
 
 This shows `Length: 34k words` when the value exists and nothing when it is empty.

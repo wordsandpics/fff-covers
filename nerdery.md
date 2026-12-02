@@ -125,16 +125,16 @@ Shows "Tags:" on one line and the genre values below it, but only if genre has a
 
 **Adding a prefix or suffix.**
 
-In GCC's template syntax, `|prefix|suffix|` wraps content that only renders if the field has a value — so both the value AND the surrounding text disappear when empty:
+In GCC's template syntax, `|prefix|suffix` wraps content that only renders if the field has a value — so both the value AND the surrounding text disappear when empty. Use exactly two pipes, and do not put a third one after the suffix (Calibre shows an error instead of the value if you do):
 
 ```
-{#short_words:|| words|}
+{#short_words:|| words}
 ```
 
 Shows `34k words` when populated, nothing when empty. The double `||` means no prefix, just a suffix. To add both:
 
 ```
-{#short_words:|Length: | words|}
+{#short_words:|Length: | words}
 ```
 
 Shows `Length: 34k words` or nothing.
