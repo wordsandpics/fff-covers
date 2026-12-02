@@ -9,7 +9,7 @@
   if (!root) return;
 
   const examples = [
-    { label: 'Fluff', keywords: ['fluff', 'domestic', 'domestic bliss', 'soft', 'slice of life', 'comfort'] },
+    { label: 'Fluff', keywords: ['fluff', 'domestic', 'domestic bliss', 'soft', 'slice of life'] },
     { label: 'Whump', keywords: ['hurt/comfort', 'whump', 'hurt', 'sick', 'illness', 'injury', 'recovery'] },
     { label: 'Angst', keywords: ['angst', 'major character death', 'grief', 'ptsd', 'trauma', 'depression'] },
     { label: 'ABO', keywords: ['alpha/beta/omega', 'omegaverse', 'abo'] }

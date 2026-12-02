@@ -90,7 +90,7 @@ result = '';
 # -----------------------------------------------
 
 result = list_join(', ', result, ',', test(contains(tags,
-    'fluff|domestic|domestic bliss|soft|slice of life|comfort',
+    'fluff|domestic|domestic bliss|soft|slice of life',
     '1', ''), 'Fluff', ''), ',');
 
 result = list_join(', ', result, ',', test(contains(tags,
