@@ -1154,6 +1154,50 @@ tr:last-child td {
   margin: 6px 0 10px;
 }
 
+.generator-size {
+  margin-top: 18px;
+}
+
+.generator-size-text {
+  color: #b0b9d4;
+  font-size: 13px;
+  margin: 0 0 6px;
+}
+
+.generator-size-bar {
+  background: #111827;
+  border-radius: 4px;
+  height: 6px;
+  overflow: hidden;
+}
+
+.generator-size-bar span {
+  background: #7EC6F6;
+  display: block;
+  height: 100%;
+  transition: width 0.15s ease;
+}
+
+.generator-size[data-state="close"] .generator-size-bar span,
+.generator-size[data-state="over"] .generator-size-bar span {
+  background: #efc17b;
+}
+
+.generator-size[data-state="close"] .generator-size-text,
+.generator-size[data-state="over"] .generator-size-text,
+.generator-size-note p:not(.generator-help) {
+  color: #efc17b;
+}
+
+.generator-size-note p {
+  font-size: 13px;
+  margin: 8px 0 0;
+}
+
+.generator-size-note p:empty {
+  display: none;
+}
+
 .generator-preview-result {
   align-items: baseline;
   background: #111827;

@@ -165,6 +165,89 @@ test('six-ship output uses one translation table and stays compact', function ()
   assert.ok(six.length < 32767);
 });
 
+test('generated template is one compact switch list, not an if/elif chain', function () {
+  const generated = core.generateTemplate(mappings, 2);
+  assert.match(generated, /translated = switch\(ship_value,/);
+  assert.doesNotMatch(generated, /\belif\b/);
+  assert.equal((generated.match(/\(\?i\)\^\(\?:/g) || []).length, mappings.length);
+});
+
+test('each extra ship costs its names plus only a little wrapper code', function () {
+  const rows = function (count) {
+    return Array.from({ length: count }, function (_, index) {
+      return { pairing: 'Aaaa' + (100 + index) + '/Bbbb' + (100 + index), shortName: 'Sh' + (100 + index), aliases: [] };
+    });
+  };
+  const cost = core.generateTemplate(rows(11), 2).length - core.generateTemplate(rows(10), 2).length;
+  const names = 'Aaaa110/Bbbb110'.length + 'Sh110'.length;
+  assert.ok(cost - names < 30, 'wrapper per ship was ' + (cost - names) + ' characters');
+});
+
+test('imports templates made by the previous if/elif generator', function () {
+  const source = fs.readFileSync(path.join(__dirname, 'fixtures', 'ship-template-v4-elif.txt'), 'utf8');
+  assert.match(source, /\belif\b/);
+  const imported = core.parseTemplate(source);
+  assert.equal(imported.limit, 2);
+  assert.deepEqual(imported.mappings, mappings);
+});
+
+test('compact templates re-import with punctuation, quotation marks and Windows line endings', function () {
+  const tricky = [
+    { pairing: "Nick O'Malley/Kit", shortName: "Nick's", aliases: [] },
+    { pairing: 'J. Edgar Hoover/Clyde Tolson (RPF)', shortName: 'Say "hi"', aliases: ['Clyde/Edgar (RPF)'] },
+    { pairing: 'Name [A]/Other|Name', shortName: 'Brackets', aliases: [] }
+  ];
+  const generated = core.generateTemplate(tricky, 2);
+  assert.deepEqual(core.parseTemplate(generated).mappings, tricky);
+  assert.deepEqual(core.parseTemplate(generated.replace(/\n/g, '\r\n')).mappings, tricky);
+});
+
+test('a large compact template re-imports every ship', function () {
+  const many = Array.from({ length: 250 }, function (_, index) {
+    return { pairing: 'First' + index + '/Second' + index, shortName: 'Ship' + index, aliases: ['Second' + index + '/First' + index] };
+  });
+  const imported = core.parseTemplate(core.generateTemplate(many, 3));
+  assert.equal(imported.limit, 3);
+  assert.deepEqual(imported.mappings, many);
+});
+
+test('size states switch at 90% of the limit and just past the limit', function () {
+  assert.equal(core.describeSize(0).state, 'ok');
+  assert.equal(core.describeSize(29490).state, 'ok');
+  assert.equal(core.describeSize(29491).state, 'close');
+  assert.equal(core.describeSize(32767).state, 'close');
+  assert.equal(core.describeSize(32768).state, 'over');
+});
+
+test('size numbers add up', function () {
+  const under = core.describeSize(12400);
+  assert.equal(under.limit, 32767);
+  assert.equal(under.remaining, 20367);
+  assert.equal(under.overBy, 0);
+  const over = core.describeSize(34120);
+  assert.equal(over.remaining, 0);
+  assert.equal(over.overBy, 1353);
+});
+
+test('size text and error message show real numbers with thousands separators', function () {
+  assert.equal(core.sizeText(core.describeSize(12400)), 'Template size: 12,400 of 32,767 characters');
+  assert.equal(core.sizeText(core.describeSize(34120)), 'Template size: 34,120 of 32,767 characters (1,353 over)');
+  const message = core.tooLongMessage(core.describeSize(34120));
+  assert.match(message, /34,120 characters/);
+  assert.match(message, /32,767/);
+  assert.match(message, /1,353 too many/);
+});
+
+test('size states match real generated templates', function () {
+  assert.equal(core.describeSize(core.generateTemplate(mappings, 2).length).state, 'ok');
+  const many = Array.from({ length: 400 }, function (_, index) {
+    return { pairing: 'Firstname' + index + ' Lastname/Othername' + index + ' Surname', shortName: 'Ship' + index, aliases: ['Othername' + index + '/Firstname' + index] };
+  });
+  const size = core.describeSize(core.generateTemplate(many, 2).length);
+  assert.equal(size.state, 'over');
+  assert.ok(size.overBy > 0);
+});
+
 process.on('exit', function () {
   if (failures) process.exitCode = 1;
 });

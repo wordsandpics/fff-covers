@@ -104,6 +104,15 @@ For a first try, click **Load examples**, replace one relationship and short nam
       <button class="generator-button" id="add-mapping" type="button">Add ship</button>
     </div>
 
+    <div class="generator-size" id="size-meter" data-state="ok">
+      <p class="generator-size-text" id="size-text">Template size: …</p>
+      <div class="generator-size-bar" aria-hidden="true"><span id="size-fill"></span></div>
+      <div class="generator-size-note" role="status" aria-live="polite">
+        <p id="size-state"></p>
+        <p class="generator-help" id="size-help" hidden>Every ship and every alternative name takes up space. To make room, remove ships you rarely read, or see <a href="{{ '/advanced/metadata-cleanup/' | relative_url }}#merge-alternative-names-for-the-same-ship">Metadata cleanup</a> for a way to need fewer alternative names.</p>
+      </div>
+    </div>
+
     <div class="generator-message generator-warning-list" id="validation-message" role="status" aria-live="polite" hidden></div>
   </section>
 
