@@ -72,7 +72,7 @@ The same relationship can be tagged in several ways, such as `John/Sherlock`, `S
 
 A relationship that is exactly `John/Sherlock` or `Sherlock/John` is saved as `Sherlock Holmes/John Watson`. The `^` and `$` mean the whole relationship must match, so a longer one that merely contains those names, such as a three-person relationship, is left alone. The `|` means “or”, so you can add more names between the brackets, separated by `|`. If one fic lists two of the names, FanFicFare saves the standard name only once.
 
-Capital letters must match exactly. To ignore them, start the pattern with `(?i)`, as in `ships=>(?i)^(?:john/sherlock|sherlock/john)$=>Sherlock Holmes/John Watson`. If a name contains brackets, put a backslash before each one, for example `\(` and `\)`.
+Capital letters must match exactly. To ignore them, start the pattern with `(?i)`, as in `ships=>(?i)^(?:john/sherlock|sherlock/john)$=>Sherlock Holmes/John Watson`. If a name contains brackets or its own `|`, put a backslash before each one: `\(`, `\)` and `\|`. Do this only in the part being matched, not in the new name after the last `=>`.
 
 This is useful with the [Ship code generator]({{ '/display/ships/code-generator/' | relative_url }}). Enter the standard name, the text after the last `=>`, as the relationship and leave out the alternative names. A shorter list makes a shorter template, which matters because Calibre limits how long a template can be. If you saved the relationship order in `#all_slashes` as described in [Anthology-aware ships]({{ '/advanced/anthology-ships/' | relative_url }}), you do not need a second rule: it is filled from `ships`, so this one rule changes both.
 

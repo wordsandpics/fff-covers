@@ -14,6 +14,8 @@ program:
 ##
 ## To add a ship, copy one elif block in the translation table.
 ## Relationship participant order must match the saved AO3 value.
+## A | between names means "or". If a name already contains |,
+## put a backslash before it: \|
 # Shows up to 2 different ships from #all_slashes.
 
 ## Read the saved ship list, remove repeats, and take the first two.

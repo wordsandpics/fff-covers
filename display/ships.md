@@ -33,7 +33,7 @@ If you do not want to set up the extra anthology source column, use the basic te
        return 'Hollanov'
    ```
 
-   could become `elif contains(lc, 'character a/character b', '1', '') then` followed by `return 'My Ship'`. Change only the name between the first pair of quotes and the label after `return`. Keep the rest of the punctuation. Preserve the participant order in the saved relationship: `Character A/Character B` does not match `Character B/Character A`. Copy a whole `elif` block above **Add your ships above this line** for each additional ship.
+   could become `elif contains(lc, 'character a/character b', '1', '') then` followed by `return 'My Ship'`. Change only the name between the first pair of quotes and the label after `return`. Keep the rest of the punctuation. Preserve the participant order in the saved relationship: `Character A/Character B` does not match `Character B/Character A`. Copy a whole `elif` block above **Add your ships above this line** for each additional ship. If a name already contains `|`, put a backslash before it: `\|`.
 3. In Calibre, open **Preferences → Add your own columns**, select **Cover ship tags**, and edit it.
 4. In the column's **Template** box, replace the existing contents with everything from the file's `program:` line to the end. Save the column and restart Calibre if asked.
 

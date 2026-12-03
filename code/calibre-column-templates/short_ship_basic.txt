@@ -11,6 +11,7 @@
 ## To add a ship: copy any elif block and update the pattern and label.
 ##   Pattern: the ship name as it appears in AO3 tags (lowercase).
 ##   Use | to match multiple variants: 'name a|name b'
+##   If a name already contains |, put a backslash before it: \|
 ##   Label: whatever you want displayed on the cover.
 ##
 ## Anything not in the translation table falls back to a trimmed

@@ -148,7 +148,7 @@ rof;
 if !result then return 'Gen' else return result fi
 ```
 
-The ship-name replacements work like the ones in the basic Ships recipe. The template uses one translation table for every selected relationship, so add each ship only once. Copy each complete relationship in the same participant order saved in `#all_slashes`: `Character A/Character B` does not match `Character B/Character A`. To add a mapping, copy an `elif` block above the **Add your ships** line. Save the column, check `#short_ships` on the same test fic, then regenerate its cover if it uses `{#short_ships}`.
+The ship-name replacements work like the ones in the basic Ships recipe. The template uses one translation table for every selected relationship, so add each ship only once. Copy each complete relationship in the same participant order saved in `#all_slashes`: `Character A/Character B` does not match `Character B/Character A`. A `|` between names means “or”; if a name already contains `|`, put a backslash before it: `\|`. To add a mapping, copy an `elif` block above the **Add your ships** line. Save the column, check `#short_ships` on the same test fic, then regenerate its cover if it uses `{#short_ships}`.
 
 ### Optional AO3 category fallback
 
