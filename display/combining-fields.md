@@ -54,6 +54,24 @@ The characters `\n` insert a new line. This example displays `Tags:` followed by
 
 `{#fandom:list_item(0,\,)}` shows only the first value from a comma-separated fandom column. This is useful when a crossover has several fandom values but the cover has room for only one.
 
+## Shorten a long list
+
+To show only the first few items, use this in **Custom text** in place of `{#genre}`:
+
+```
+{#genre:sublist(0,3,\,)}
+```
+
+This shows up to three genres. Change `3` to show more or fewer.
+
+To limit by length instead, count characters:
+
+```
+{#genre:shorten(30,…,0)}
+```
+
+A value that is too long is cut to its first 30 characters followed by `…`, and a short one shows as it is. The cut can fall in the middle of a word. Both work with other columns too, such as `{#short_ships}`.
+
 ## Save and test the preset
 
 Return to Generate Cover's **Settings** tab and save the preset. Test it on several books, including one with a missing value and one with long metadata. When FanFicFare uses this preset on a later download or update, Generate Cover reads the current values from these columns.

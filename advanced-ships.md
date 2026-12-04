@@ -155,7 +155,16 @@ The ship-name replacements work like the ones in the basic Ships recipe. The tem
 The manual template above displays `Gen` when it finds no slash relationship. To show AO3's saved relationship category instead—such as `M/M`, `F/F`, or `Other`—first save that category in its own Calibre column:
 
 1. In **Preferences → Add your own columns**, create **AO3 relationship category**, lookup name `ao3_category`, as **Comma separated text, like tags**.
-2. In **FanFicFare → Configure FanFicFare → Custom Columns**, map it to **AO3 Categories**. Leave **New Only** unchecked and save the settings.
+2. The Custom Columns dropdown does not offer AO3 categories, so set this one in `personal.ini`. Open **FanFicFare → Edit personal.ini** and add the `ao3categories` line to the `add_to_custom_columns_settings` block you made above:
+
+   ```ini
+   [archiveofourown.org]
+   add_to_custom_columns_settings:
+       all_slashes=>#all_slashes
+       ao3categories=>#ao3_category
+   ```
+
+   Save, and keep **Allow custom_columns_settings from personal.ini to override** enabled.
 3. Download or update one test fic without a slash relationship. Check **Edit metadata** to confirm that `#ao3_category` contains the AO3 category. An empty column cannot supply a fallback.
 
 Then use the [Ship code generator]({{ '/display/ships/code-generator/' | relative_url }}) and enable **Use AO3 category when no relationship is found**. The generated template replaces the manual one above. Preview it with an empty relationship list and a sample category, then save the new `#short_ships` template and regenerate a test cover.

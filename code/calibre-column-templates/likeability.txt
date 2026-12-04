@@ -9,8 +9,8 @@
 ## weighted by word count and chapter count.
 ##
 ## Requires: #kudos, #hits, #words, #chapters columns
-## (mapped from FFF metadata — kudos and hits require
-## custom columns mapped in the FFF Custom Columns tab).
+## (filled by FFF — words and chapters in the Custom Columns
+## tab, kudos and hits through personal.ini).
 ##
 ## Returns empty if any required field is missing or zero.
 ##

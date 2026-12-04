@@ -3,7 +3,7 @@ layout: default
 title: "Likeability score"
 subtitle: "Create an experimental engagement score for sorting your library"
 section: Advanced options
-requirements: [Calibre settings, Template code]
+requirements: [Calibre settings, personal.ini, Template code]
 guide:
   result: "An optional number for sorting similar books in your Calibre library; it need not appear on a cover."
   needs:
@@ -24,12 +24,12 @@ The template starts with the fic's kudos-to-hits relationship, then adjusts the 
 
 The template needs these four Calibre columns. You may already have Words and Chapters from [Add AO3 metadata]({{ '/start/metadata/' | relative_url }}).
 
-| Column heading | Lookup name | Column type | FanFicFare value |
+| Column heading | Lookup name | Column type | How to fill it |
 |---|---|---|---|
-| Kudos | `kudos` | Integers | Kudos |
-| Hits | `hits` | Integers | Hits |
-| Words | `words` | Integers | Words |
-| Chapters | `chapters` | Integers | Chapters |
+| Kudos | `kudos` | Integers | `personal.ini` |
+| Hits | `hits` | Integers | `personal.ini` |
+| Words | `words` | Integers | Dropdown: Words |
+| Chapters | `chapters` | Integers | Dropdown: Chapters |
 
 For each missing column:
 
@@ -37,7 +37,25 @@ For each missing column:
 2. Select the green **+** button.
 3. Enter the heading and lookup name from the table. Calibre displays a `#` before custom lookup names, so `kudos` becomes `#kudos`.
 4. Choose **Integers** as the column type, then save. Restart Calibre if asked.
-5. Open **FanFicFare → Configure FanFicFare → Custom Columns** and map the column to the FanFicFare value shown in the table. Leave **New Only** unchecked so updates can refresh the number.
+
+### Fill Words and Chapters
+
+Open **FanFicFare → Configure FanFicFare → Custom Columns**. Next to **Words**, choose **Words**, and next to **Chapters**, choose **Chapters**. Leave **New Only** unchecked so updates can refresh the numbers.
+
+### Fill Kudos and Hits
+
+The dropdown for a number column only offers words and chapters, so Kudos and Hits are set in `personal.ini` instead. Leave their dropdowns empty.
+
+1. Open **FanFicFare → Edit personal.ini** and add this to your `[archiveofourown.org]` section. If that section already has an `add_to_custom_columns_settings` block, add only the two `=>` lines beneath it.
+
+   ```ini
+   [archiveofourown.org]
+   add_to_custom_columns_settings:
+       kudos=>#kudos
+       hits=>#hits
+   ```
+
+2. In the **Custom Columns** tab, enable **Allow custom_columns_settings from personal.ini to override**, then save.
 
 For a book already in your library, the new columns remain blank until FanFicFare processes it again. Select one test book and choose **FanFicFare → Update Existing FanFiction Books → Update Calibre Metadata from Website**. If its filled Saved metadata column already contains all four values, you can update from that column instead. Check **Edit metadata** to confirm that Kudos, Hits, Words, and Chapters are filled before creating or testing the score.
 
